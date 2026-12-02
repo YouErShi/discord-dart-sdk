@@ -84,13 +84,13 @@ rate limits/errors, and testing/limitations, plus a complete
 From the repository root, install the docs dependencies and preview locally:
 
 ```sh
-npm install
-npm run docs:dev
+pnpm install --frozen-lockfile
+pnpm run docs:dev
 ```
 
 The site is served at `http://localhost:5173`. Build the production site with
-`npm run docs:build`, or start the development server directly with
-`npx vitepress dev docs`.
+`pnpm run docs:build`, or start the development server directly with
+`pnpm exec vitepress dev docs`.
 
 ## Scope and limitations
 

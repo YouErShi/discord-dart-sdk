@@ -43,20 +43,20 @@ speculative feature APIs.
 
 Required:
 
-- Dart SDK `>=3.5.0 <4.0.0`.
-- Node.js and npm for the VitePress documentation site.
+- Dart SDK `>=3.5.0 <4.0.0`; CI tests against Dart `3.5.0` and `stable`.
+- Node.js and pnpm for the VitePress documentation site.
 - Git.
 
 Clone the repository and install dependencies:
 
 ```sh
-git clone <repository-url>
-cd palmy-dart
+git clone https://github.com/YouErShi/discord-dart-sdk
+cd discord-dart-sdk
 dart pub get
-npm install
+pnpm install --frozen-lockfile
 ```
 
-Use the repository's Dart and npm manifests for the selected dependency
+Use `pubspec.yaml` and the root `pnpm-lock.yaml` for the selected dependency
 versions. Do not add a dependency just to replace functionality available in
 the Dart SDK or an existing project dependency.
 
@@ -99,7 +99,8 @@ a second transport stack without an explicit architectural need.
 ## Coding standards and domain invariants
 
 - Use Dart 3 language features with sound null safety. Match surrounding style,
-  run `dart format .`, and keep `dart analyze` clean.
+  and keep the analyzer clean. The canonical format follows the stable Dart
+  formatter; CI runs the format check on stable only.
 - Models are immutable: use final fields and defensive, unmodifiable copies
   for collection inputs.
 - `SnowflakeId` is backed by a decimal `String`. Never convert IDs through
@@ -152,11 +153,11 @@ implemented behavior.
 Build the site from the repository root:
 
 ```sh
-npm run docs:build
+pnpm run docs:build
 ```
 
 Check internal links and rendered output when changing navigation or page
-structure. For local preview, run `npm run docs:dev`.
+structure. For local preview, run `pnpm run docs:dev`.
 
 ## Pull requests and verification
 
@@ -166,13 +167,16 @@ structure. For local preview, run `npm run docs:dev`.
    directly related tests and docs.
 3. Use Conventional Commits, such as `feat(rest): add channel typing helper`
    or `docs: explain interaction deferrals`.
-4. Before opening a pull request, run this checklist from the repository root:
+4. Before opening a pull request, run this checklist from the repository root.
+   Canonical formatting follows the stable Dart formatter. The analyzer must
+   report zero errors, warnings, and lint infos; infos are treated as failures,
+   including `prefer_initializing_formals`:
 
    ```sh
-   dart format .
-   dart analyze
+   dart format --output=none --set-exit-if-changed .
+   dart analyze --fatal-infos
    dart test
-   npm run docs:build
+   pnpm run docs:build
    ```
 
 5. Perform a secret-redaction audit: review logs, exception output, fixtures,
