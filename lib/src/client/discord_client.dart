@@ -43,9 +43,8 @@ class DiscordClient {
   DiscordClient({
     required this.token,
     GatewayIntents? intents,
-    DiscordClientOptions options = const DiscordClientOptions(),
-  })  : options = options,
-        intents = intents ?? GatewayIntents(<GatewayIntent>{}) {
+    this.options = const DiscordClientOptions(),
+  }) : intents = intents ?? GatewayIntents(<GatewayIntent>{}) {
     rest = DiscordRestClient(
       token: token,
       baseUri: options.restBaseUri,
