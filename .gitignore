@@ -1,0 +1,19 @@
+node_modules/
+
+# Dart tooling and build outputs
+.dart_tool/
+.packages
+pubspec.lock
+build/
+coverage/
+*.dill
+*.snapshot
+
+# VitePress generated output
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/.vitepress/.temp/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
