@@ -1,0 +1,144 @@
+{
+  "user": {
+    "id": "123456789012345678",
+    "username": "fixture_bot",
+    "discriminator": "0",
+    "global_name": "Fixture Bot",
+    "avatar": null,
+    "bot": true,
+    "future_user_field": "preserved"
+  },
+  "guild": {
+    "id": "987654321098765432",
+    "name": "Fixture Guild",
+    "icon": null,
+    "owner_id": "123456789012345678",
+    "features": [],
+    "unavailable": false,
+    "future_guild_field": 42
+  },
+  "channel": {
+    "id": "111111111111111111",
+    "type": 0,
+    "guild_id": "987654321098765432",
+    "name": "fixture-channel",
+    "topic": null,
+    "future_channel_field": true
+  },
+  "message": {
+    "id": "222222222222222222",
+    "channel_id": "111111111111111111",
+    "guild_id": "987654321098765432",
+    "author": {
+      "id": "123456789012345678",
+      "username": "fixture_bot"
+    },
+    "content": "fixture content",
+    "timestamp": "2024-01-02T03:04:05.000Z",
+    "edited_timestamp": null,
+    "type": 0,
+    "tts": false,
+    "mention_everyone": false,
+    "mentions": [],
+    "mention_roles": [],
+    "attachments": [],
+    "embeds": [],
+    "pinned": false,
+    "flags": 0,
+    "future_message_field": "preserved"
+  },
+  "attachment": {
+    "id": "333333333333333333",
+    "filename": "fixture.txt",
+    "url": "https://example.invalid/fixture.txt",
+    "proxy_url": null,
+    "size": 12,
+    "content_type": "text/plain"
+  },
+  "embed": {
+    "title": "Fixture Embed",
+    "description": "Fixture description",
+    "url": "https://example.invalid",
+    "timestamp": "2024-01-02T03:04:05Z",
+    "color": 16711680,
+    "fields": [
+      {
+        "name": "Field",
+        "value": "Value",
+        "inline": true
+      }
+    ],
+    "future_embed_field": 7
+  },
+  "guildMember": {
+    "nick": "Fixture Member",
+    "roles": ["444444444444444444"],
+    "joined_at": "2024-01-02T03:04:05Z",
+    "premium_since": null,
+    "pending": false,
+    "permissions": "18446744073709551615",
+    "future_member_field": "preserved"
+  },
+  "interaction": {
+    "id": "555555555555555555",
+    "application_id": "666666666666666666",
+    "type": 2,
+    "data": {
+      "name": "fixture",
+      "options": []
+    },
+    "guild_id": "987654321098765432",
+    "channel_id": "111111111111111111",
+    "member": {
+      "roles": [],
+      "joined_at": null
+    },
+    "token": "SYNTHETIC_INTERACTION_TOKEN",
+    "version": 1,
+    "app_permissions": "18446744073709551615",
+    "locale": "en-US",
+    "future_interaction_field": "preserved"
+  },
+  "applicationCommand": {
+    "id": "777777777777777777",
+    "application_id": "666666666666666666",
+    "guild_id": "987654321098765432",
+    "type": 1,
+    "name": "fixture",
+    "description": "Fixture command",
+    "options": [
+      {
+        "type": 3,
+        "name": "text",
+        "description": "Text option",
+        "required": true,
+        "choices": [
+          {
+            "name": "String",
+            "value": "string-value"
+          }
+        ]
+      },
+      {
+        "type": 99,
+        "name": "future",
+        "description": "Unknown future option",
+        "future_option_field": true
+      }
+    ],
+    "default_member_permissions": "0",
+    "integration_types": [0],
+    "contexts": [0, 1],
+    "nsfw": false,
+    "future_command_field": "preserved"
+  },
+  "gatewayPayload": {
+    "op": 0,
+    "d": {
+      "sample": true
+    },
+    "s": 42,
+    "t": "READY",
+    "future_opcode_field": "preserved"
+  }
+}
