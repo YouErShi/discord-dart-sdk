@@ -1,5 +1,7 @@
 # discord_bot_sdk
 
+<p align="center"><img src="assets/palmy-dart-banner.jpg" alt="discord_bot_sdk (Palmy-Dart) Banner" width="100%" /></p>
+
 A pure-Dart SDK for Discord REST API v10 and Gateway v10, designed around a
 curated public API, deterministic tests, and explicit resource lifecycles.
 
