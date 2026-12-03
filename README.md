@@ -22,6 +22,49 @@ curated public API, deterministic tests, and explicit resource lifecycles.
 - Injectable transports and clock/timer/randomness/session seams for
   deterministic tests without live Discord credentials.
 
+## Feature Status & Roadmap
+
+### Implemented (`v0.1.0`)
+
+- **Gateway v10 lifecycle:** Auto-discovery through `/gateway/bot`, jittered
+  heartbeats with zombie ACK detection, Dispatch sequence tracking, automatic
+  session `RESUME`, and `Reconnect` (Opcode 7) / `Invalid Session` (Opcode 9)
+  recovery with typed `GatewayIntents`.
+- **Server-learned REST v10 engine:** Automatic `X-RateLimit-Bucket` hash
+  discovery, major-resource isolation for channels, guilds, and webhooks,
+  global/user/shared HTTP 429 FIFO requeuing, and idempotency-aware retries.
+- **Typed event streams:** Broadcast streams for `onReady`, `onResumed`,
+  `onMessageCreate`, `onMessageUpdate`, `onMessageDelete`,
+  `onInteractionCreate`, `onUnknownEvent`, and `onError`.
+- **Messaging and channel helpers:** Send messages, edit messages with
+  tri-state `Patch<T>` values, delete messages, and use channel typing
+  indicators through `triggerTyping()` and `typingReply()`.
+- **Slash commands and Interactions:** Register global and guild application
+  commands and use `reply()`, `deferReply()`, `editReply()`, and `followUp()`
+  for the Interaction response lifecycle, with three-second initial-response
+  and fifteen-minute token-expiry guards.
+- **Type-safe models and security:** Immutable domain models, a `SnowflakeId`
+  decimal-string value object, typed exceptions, and automatic bot and
+  Interaction token redaction in logs and errors.
+
+### Not Yet Implemented (Planned for Future Releases)
+
+- **Voice and audio support:** Voice Gateway connections, voice state/server
+  updates, Opus audio streaming, and sending or receiving audio.
+- **Message components and modals:** Interactive buttons and select menus,
+  modal popups, component interaction collectors, and component lifecycle APIs.
+- **Rich embeds, file attachments, threads, reactions, and polls:** Advanced
+  typed embed builders, multipart file uploads, reactions, forum/message
+  threads, and poll support.
+- **Full guild, member, role, and webhook management:** Comprehensive REST
+  endpoints and Gateway events for guild administration, members, roles,
+  permissions, bans, emojis, stickers, webhooks, and audit logs.
+- **Autocomplete and context menu commands:** Slash command option
+  autocomplete interactions and user/message context menu commands.
+- **Auto-sharding and configurable entity caching:** Multi-shard Gateway
+  management for larger bots and opt-in in-memory guild, channel, member, and
+  message caches.
+
 ## Requirements and installation
 
 - Dart SDK `>=3.5.0 <4.0.0`.
@@ -94,11 +137,11 @@ The site is served at `http://localhost:5173`. Build the production site with
 
 ## Scope and limitations
 
-This release focuses on core REST and Gateway bot workflows. It does not
-include voice/audio, sharding orchestration, HTTP Interaction servers or
-webhook signature verification, broad entity/permission caching, uploads,
-stickers, polls, message components, modals, autocomplete execution, database
-storage, or Flutter-specific dependencies.
+This release focuses on core REST and Gateway bot workflows. HTTP Interaction
+servers, webhook signature verification, database storage, and Flutter-specific
+dependencies are also outside the package scope. See
+[Feature Status & Roadmap](#feature-status--roadmap) for the capability-level
+boundary.
 
 ## Contributing and license
 
